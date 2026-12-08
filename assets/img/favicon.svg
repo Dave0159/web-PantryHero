@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="18%" cy="0%" r="130%">
+      <stop offset="0%" stop-color="#2F7534"/>
+      <stop offset="46%" stop-color="#1D4A2D"/>
+      <stop offset="100%" stop-color="#12301E"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="35%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#E8F6C9"/>
+      <stop offset="70%" stop-color="#C4DFC2"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="132" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="150" fill="url(#glow)"/>
+  <text x="256" y="330" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif"
+        font-size="250" font-weight="800" fill="#12301E"
+        transform="rotate(-9 256 250)">P</text>
+  <rect x="-30" y="243" width="572" height="78" rx="39" fill="#F6F5E9"
+        transform="rotate(-38 256 282)"/>
+  <path d="M132 72 148 128 204 144 148 160 132 216 116 160 60 144 116 128Z" fill="#FFFFFF" opacity=".95"/>
+  <path d="M232 96 241 122 267 131 241 140 232 166 223 140 197 131 223 122Z" fill="#FFFFFF" opacity=".8"/>
+</svg>
