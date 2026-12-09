@@ -14,8 +14,99 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/styles.css" />
+<script>
+/* Kelas .reveal di HTML hanya menyembunyikan isi bila JS berjalan. */
+document.documentElement.classList.add("js");
+/* Jaring pengaman: bila reveal tidak sempat jalan, tampilkan isi apa adanya. */
+setTimeout(function () {
+  if (!document.querySelector(".reveal.in")) document.documentElement.classList.remove("js");
+}, 4000);
+</script>
+<style>
+/* Skeleton pra-muat. Inline agar langsung tampil sebelum stylesheet & font selesai. */
+.ph-skeleton{
+  position:fixed; inset:0; z-index:200; background:#FBFDF9; overflow:hidden;
+  display:flex; flex-direction:column; gap:30px;
+  padding:18px max(24px, calc((100vw - 1140px) / 2 + 24px)) 0;
+  animation:ph-hide .45s ease 2.4s forwards;
+}
+.ph-skeleton.is-out{animation:none; opacity:0; visibility:hidden; transition:opacity .4s ease, visibility .4s}
+.ph-sk{
+  display:block; border-radius:10px;
+  background:linear-gradient(100deg,#E9F0E5 20%,#F5F9F1 38%,#E9F0E5 56%);
+  background-size:300% 100%; animation:ph-shimmer 1.5s linear infinite;
+}
+.ph-skeleton__bar{display:flex; align-items:center; gap:18px; height:56px; flex:0 0 auto}
+.ph-sk--logo{width:36px; height:36px; border-radius:36%}
+.ph-sk--nav{width:180px; height:12px; margin-left:auto}
+.ph-sk--btn{width:126px; height:36px; border-radius:11px}
+.ph-skeleton__body{display:grid; grid-template-columns:1.02fr .98fr; gap:48px; align-items:center; flex:1 1 auto}
+.ph-skeleton__copy{display:flex; flex-direction:column; gap:12px; max-width:560px}
+.ph-sk--pill{width:150px; height:26px; border-radius:999px}
+.ph-sk--h1{width:88%; height:52px; border-radius:14px; margin-top:12px}
+.ph-sk--h1b{width:66%; margin-top:0}
+.ph-sk--line{width:92%; height:13px}
+.ph-sk--line90{width:80%}
+.ph-sk--line70{width:58%}
+.ph-skeleton__row{display:flex; gap:12px; margin-top:14px}
+.ph-sk--cta{width:168px; height:52px; border-radius:16px}
+.ph-sk--cta2{width:152px; height:52px; border-radius:16px}
+.ph-sk--meta{width:210px; height:10px; margin-top:6px}
+.ph-skeleton__art{display:grid; place-items:center}
+.ph-sk--phone{width:240px; height:470px; border-radius:34px}
+.ph-skeleton__cards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; flex:0 0 auto}
+.ph-sk--card{height:150px; border-radius:18px}
+@keyframes ph-shimmer{from{background-position:120% 0} to{background-position:-120% 0}}
+@keyframes ph-hide{to{opacity:0; visibility:hidden}}
+@media (max-width:1000px){
+  .ph-skeleton__body{grid-template-columns:1fr; gap:22px}
+  .ph-sk--phone{width:200px; height:330px; margin-inline:auto}
+  .ph-skeleton__cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .ph-skeleton{gap:18px}
+  .ph-sk--nav{display:none}
+  .ph-sk--h1{height:40px}
+  .ph-sk--cta, .ph-sk--cta2{width:100%; height:48px}
+  .ph-skeleton__row{flex-direction:column}
+  .ph-skeleton__cards{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .ph-sk{animation:none}
+  .ph-skeleton{animation-duration:.01s; animation-delay:0s}
+}
+</style>
 </head>
 <body>
+
+<div class="ph-skeleton" id="ph-skeleton" aria-hidden="true">
+  <div class="ph-skeleton__bar">
+    <span class="ph-sk ph-sk--logo"></span>
+    <span class="ph-sk ph-sk--nav"></span>
+    <span class="ph-sk ph-sk--btn"></span>
+  </div>
+  <div class="ph-skeleton__body">
+    <div class="ph-skeleton__copy">
+      <span class="ph-sk ph-sk--pill"></span>
+      <span class="ph-sk ph-sk--h1"></span>
+      <span class="ph-sk ph-sk--h1 ph-sk--h1b"></span>
+      <span class="ph-sk ph-sk--line"></span>
+      <span class="ph-sk ph-sk--line ph-sk--line90"></span>
+      <span class="ph-sk ph-sk--line ph-sk--line70"></span>
+      <div class="ph-skeleton__row">
+        <span class="ph-sk ph-sk--cta"></span>
+        <span class="ph-sk ph-sk--cta2"></span>
+      </div>
+      <span class="ph-sk ph-sk--meta"></span>
+    </div>
+    <div class="ph-skeleton__art"><span class="ph-sk ph-sk--phone"></span></div>
+  </div>
+  <div class="ph-skeleton__cards">
+    <span class="ph-sk ph-sk--card"></span>
+    <span class="ph-sk ph-sk--card"></span>
+    <span class="ph-sk ph-sk--card"></span>
+  </div>
+</div>
 
 <a class="skip" href="#unduh">Langsung ke unduhan</a>
 
@@ -51,23 +142,23 @@
     <div class="wrap hero__grid">
 
       <div class="hero__copy">
-        <p class="pill">
+        <p class="pill reveal">
           <span class="pill__dot"></span> Aplikasi Android · Gratis
         </p>
 
-        <h1>
+        <h1 class="reveal">
           Dapur rapi,<br />
           belanja <span class="hl">hemat</span>.
         </h1>
 
-        <p class="lead">
+        <p class="lead reveal">
           PantryHero Lite mencatat bahan makananmu, mengingatkan sehari sebelum kedaluwarsa,
           dan menyarankan resep dari bahan yang hampir terbuang. Semuanya tersinkron online
           lewat akunmu.
         </p>
 
-        <div class="hero__cta" id="unduh">
-          <a class="btn btn--primary btn--lg" href="download/PantryHeroV1.1.apk" download="PantryHeroV1.1.apk"
+        <div class="hero__cta reveal" id="unduh">
+          <a class="btn btn--primary btn--lg" href="download/PantryHeroV1.1.apk" download
              data-apk data-apk-name="PantryHeroV1.1.apk">
             <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Unduh APK
@@ -75,22 +166,22 @@
           <a class="btn btn--quiet btn--lg" href="#pasang">Cara memasang</a>
         </div>
 
-        <p class="meta" id="apk-meta">
+        <p class="meta reveal" id="apk-meta">
           <span class="meta__item">v1.1.0</span>
           <span class="meta__sep"></span>
           <span class="meta__item">Android 11+</span>
           <span class="meta__sep"></span>
-          <span class="meta__item">± 28 MB</span>
+          <span class="meta__item" id="apk-size">± 28 MB</span>
         </p>
 
-        <ul class="trust">
+        <ul class="trust reveal">
           <li>Sinkron realtime</li>
           <li>Akun Google atau tamu</li>
           <li>Gratis tanpa iklan</li>
         </ul>
       </div>
 
-      <div class="hero__art" aria-hidden="true">
+      <div class="hero__art reveal" id="hero-art" aria-hidden="true">
         <!-- Telepon 1: form tambah bahan -->
         <div class="phone phone--back">
           <div class="phone__notch"></div>
@@ -160,6 +251,7 @@
         </div>
       </div>
 
+      <p class="art-hint">Ketuk untuk lihat layar lainnya</p>
     </div>
   </section>
 
@@ -167,13 +259,13 @@
   <section class="section" id="fitur">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow">Kenapa PantryHero</p>
-        <h2>Persediaan dapur, tanpa drama.</h2>
-        <p class="section__lead">Semua yang kamu simpan di rak, kulkas, dan freezer — terdata online dan bisa dibuka dari mana saja.</p>
+        <p class="eyebrow reveal">Kenapa PantryHero</p>
+        <h2 class="reveal">Persediaan dapur, tanpa drama.</h2>
+        <p class="section__lead reveal">Semua yang kamu simpan di rak, kulkas, dan freezer — terdata online dan bisa dibuka dari mana saja.</p>
       </div>
 
       <div class="cards cards--6">
-        <article class="card">
+        <article class="card reveal">
           <span class="card__ico">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 4 1.6 5.6 1.6 5.6H4.4S6 13 6 9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 18a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           </span>
@@ -181,7 +273,7 @@
           <p>Notifikasi otomatis sehari sebelum kedaluwarsa, pukul 08.00 pagi. Tidak perlu dicek manual.</p>
         </article>
 
-        <article class="card">
+        <article class="card reveal">
           <span class="card__ico">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="#2E7D32"/><circle cx="12" cy="12" r="3" fill="#E9A23B"/><circle cx="18" cy="12" r="3" fill="#D9534F"/></svg>
           </span>
@@ -189,7 +281,7 @@
           <p>Hijau masih aman, kuning hampir kedaluwarsa, merah sudah lewat. Sisa hari terlihat sekilas.</p>
         </article>
 
-        <article class="card">
+        <article class="card reveal">
           <span class="card__ico">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h9.5a3.5 3.5 0 0 0 .5-7 5.6 5.6 0 0 0-10.7 1.2A3.4 3.4 0 0 0 7 18Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="1.6" fill="currentColor"/></svg>
           </span>
@@ -197,7 +289,7 @@
           <p>Data tersimpan di cloud. Ubah di satu HP, langsung muncul di perangkat lain dalam hitungan detik.</p>
         </article>
 
-        <article class="card">
+        <article class="card reveal">
           <span class="card__ico">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l1.7 4.5L18 10l-4.3 1.5L12 16l-1.7-4.5L6 10l4.3-1.5L12 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z" fill="currentColor"/></svg>
           </span>
@@ -205,7 +297,7 @@
           <p>Bahan yang hampir basi diubah jadi ide masakan lengkap dengan foto dan cara membuatnya.</p>
         </article>
 
-        <article class="card">
+        <article class="card reveal">
           <span class="card__ico">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 4.5V9h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.5V12l2.6 1.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           </span>
@@ -213,7 +305,7 @@
           <p>Tandai “Sudah Dipakai” dan lihat berapa bahan yang berhasil kamu selamatkan dari tempat sampah.</p>
         </article>
 
-        <article class="card">
+        <article class="card reveal">
           <span class="card__ico">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c0-3.4 3.1-5.6 7-5.6s7 2.2 7 5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           </span>
@@ -222,11 +314,11 @@
         </article>
       </div>
 
-      <p class="stack-note">
+      <p class="stack-note reveal">
         <span>Autentikasi Firebase</span>
         <span>Cloud Firestore realtime</span>
-        <span>Resep dari TheMealDB, dan IndoMealDB</span>
-        <span>Android 7.0 – 14+</span>
+        <span>Resep dari TheMealDB</span>
+        <span>Android 11+</span>
       </p>
     </div>
   </section>
@@ -235,30 +327,30 @@
   <section class="section section--tint" id="pasang">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow">Pemasangan</p>
-        <h2>Pasang APK-nya dalam 1 menit.</h2>
-        <p class="section__lead">PantryHero dipasang langsung dari file APK, jadi kamu perlu mengizinkan pemasangan sekali saja.</p>
+        <p class="eyebrow reveal">Pemasangan</p>
+        <h2 class="reveal">Pasang APK-nya dalam 1 menit.</h2>
+        <p class="section__lead reveal">PantryHero dipasang langsung dari file APK, jadi kamu perlu mengizinkan pemasangan sekali saja.</p>
       </div>
 
       <ol class="steps">
-        <li class="step">
+        <li class="step reveal">
           <span class="step__num">1</span>
           <h3>Unduh file APK</h3>
           <p>Ketuk tombol <b>Unduh APK</b>, lalu tunggu file <code>PantryHeroV1.1.apk</code> selesai diunduh.</p>
         </li>
-        <li class="step">
+        <li class="step reveal">
           <span class="step__num">2</span>
           <h3>Izinkan sumber tidak dikenal</h3>
           <p>Saat muncul peringatan, pilih <b>Setelan</b> → aktifkan <b>Izinkan dari sumber ini</b> untuk browser atau pengelola file-mu.</p>
         </li>
-        <li class="step">
+        <li class="step reveal">
           <span class="step__num">3</span>
           <h3>Pasang &amp; buka</h3>
           <p>Buka file di folder <b>Unduhan</b>, ketuk <b>Pasang</b>, lalu masuk ke akunmu. Selesai.</p>
         </li>
       </ol>
 
-      <div class="callout">
+      <div class="callout reveal">
         <span class="callout__ico">i</span>
         <p>Peringatan “aplikasi tidak dikenal” itu normal untuk aplikasi di luar Play Store. Pastikan file diunduh dari halaman ini.</p>
       </div>
@@ -269,32 +361,32 @@
   <section class="section" id="tanya">
     <div class="wrap wrap--narrow">
       <div class="section__head">
-        <p class="eyebrow">Pertanyaan umum</p>
-        <h2>Masih ragu? Ini jawabannya.</h2>
+        <p class="eyebrow reveal">Pertanyaan umum</p>
+        <h2 class="reveal">Masih ragu? Ini jawabannya.</h2>
       </div>
 
       <div class="faq">
-        <details open>
+        <details class="reveal" open>
           <summary>Apakah PantryHero gratis?</summary>
           <p>Ya. Semua fitur yang ada saat ini bisa dipakai gratis, tanpa kartu kredit dan tanpa iklan.</p>
         </details>
-        <details>
+        <details class="reveal">
           <summary>Apakah aplikasinya butuh koneksi internet?</summary>
           <p>Ya. Data bahan makanan disimpan di cloud (Cloud Firestore) supaya tersinkron antar perangkat, dan ide resep diambil dari TheMealDB. Bila internet terputus saat memuat resep, aplikasi menampilkan pesan error dan tidak menutup paksa.</p>
         </details>
-        <details>
+        <details class="reveal">
           <summary>Apakah aman memasang APK di luar Play Store?</summary>
           <p>File di halaman ini adalah build resmi PantryHero. Unduh hanya dari sini, dan Android akan tetap meminta konfirmasi sebelum memasang aplikasi apa pun.</p>
         </details>
-        <details>
+        <details class="reveal">
           <summary>Versi Android berapa yang didukung?</summary>
-          <p>Android 7.0 (API 24) hingga Android 14+. Di Android 13 ke atas, izinkan notifikasi saat pertama kali aplikasi dibuka agar pengingat kedaluwarsa muncul.</p>
+          <p>Android 11 (API 30) ke atas. Di Android 13 ke atas, izinkan notifikasi saat pertama kali aplikasi dibuka agar pengingat kedaluwarsa muncul.</p>
         </details>
-        <details>
+        <details class="reveal">
           <summary>Bagaimana kalau ganti HP?</summary>
           <p>Datamu tersimpan di akun, bukan di perangkat. Cukup masuk dengan akun yang sama di HP baru dan semua bahan langsung tersinkron. Mode tamu tidak ikut pindah perangkat.</p>
         </details>
-        <details>
+        <details class="reveal">
           <summary>Ada peringatan “APK tidak bisa dibuka” saat memasang?</summary>
           <p>Biasanya file belum selesai diunduh atau penyimpanan penuh. Hapus file, unduh ulang dari halaman ini, lalu pasang lagi.</p>
         </details>
@@ -305,11 +397,11 @@
   <!-- ================= CTA ================= -->
   <section class="cta">
     <div class="wrap cta__inner">
-      <div>
+      <div class="reveal">
         <h2>Siap bikin dapurmu lebih rapi?</h2>
         <p>Unduh PantryHero dan mulai catat bahan pertamamu hari ini.</p>
       </div>
-      <a class="btn btn--light btn--lg" href="download/PantryHeroV1.1.apk" download="PantryHeroV1.1.apk"
+      <a class="btn btn--light btn--lg reveal" href="download/PantryHeroV1.1.apk" download
          data-apk data-apk-name="PantryHeroV1.1.apk">
         <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Unduh APK
